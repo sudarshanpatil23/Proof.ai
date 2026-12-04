@@ -1,0 +1,273 @@
+﻿<section class="panel">
+<h2>Security & Independent Financial Audit</h2>
+<div id="securityPanel">Waiting for verification.</div>
+</section>
+
+<section class="panel">
+<div class="controls">
+<h2>Verification History</h2>
+<button id="refreshHistory">Refresh history</button>
+</div>
+<div id="historyPanel">Loading history...</div>
+</section>
+
+<section class="panel">
+<h2>Human Review</h2>
+<p id="reviewInfo" class="muted">Select a verification run from history.</p>
+<div class="controls">
+<input id="reviewerName" placeholder="Reviewer name" maxlength="100">
+<input id="reviewReason" placeholder="Decision reason" maxlength="500">
+<button id="approveReview" disabled>Approve</button>
+<button id="rejectReview" disabled>Reject</button>
+</div>
+<p id="reviewMessage"></p>
+</section>
+
+<style>
+input:not([type=checkbox]){
+background:#1e293b;color:#e2e8f0;
+border:1px solid #475569;border-radius:7px;
+padding:12px;font:inherit;max-width:100%
+}
+.historyrow{
+display:flex;align-items:center;justify-content:space-between;
+gap:12px;flex-wrap:wrap;padding:15px 0;
+border-bottom:1px solid #334155
+}
+#approveReview{background:#15803d}
+#rejectReview{background:#b91c1c}
+#reviewMessage{margin-top:15px}
+.auditgrid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:12px
+}
+.auditbox{
+background:#172337;border:1px solid #334155;
+border-radius:8px;padding:16px
+}
+</style>
+
+<script>
+let selectedRun=null;
+let historyVersion=0;
+let reviewVersion=0;
+
+function auditBox(parent,title,status,description){
+    const box=node('div',undefined,'auditbox');
+    box.append(
+        node('h2',title),
+        node('strong',status,color(status)),
+        node('p',description,'muted')
+    );
+    parent.append(box);
+}
+
+function renderSecurity(r){
+    const panel=$('securityPanel');
+    panel.replaceChildren();
+
+    const audit=r.agent_results.at(-1)?.data||{};
+    const security=audit.security_scan||{};
+    const integrity=audit.document_integrity||{};
+    const financial=audit.independent_financial_audit||{};
+    const grid=node('div',undefined,'auditgrid');
+
+    auditBox(grid,'Prompt injection',
+        security.status||'UNKNOWN',
+        'Alerts: '+(security.alerts?.length??'N/A'));
+
+    auditBox(grid,'Document integrity',
+        integrity.status||'UNKNOWN',
+        'Documents checked: '+(integrity.documents_checked??'N/A'));
+
+    auditBox(grid,'Independent financial audit',
+        financial.status||'UNKNOWN',
+        'Calculation match: '+(financial.calculation_match??'N/A'));
+
+    panel.append(grid);
+
+    for(const alert of security.alerts||[]){
+        panel.append(node('div',
+            alert.code+' | '+alert.document+
+            ' | Page '+alert.page+
+            ' | '+alert.matched_text,'finding fail'));
+    }
+
+    for(const name of integrity.modified_documents||[]){
+        panel.append(node('p','Modified document: '+name,'fail'));
+    }
+
+    const calculations=financial.independent_calculations||{};
+    for(const [key,value] of Object.entries(calculations)){
+        panel.append(node('p',
+            key.replaceAll('_',' ')+': '+money(value)));
+    }
+
+    for(const mismatch of financial.mismatches||[]){
+        panel.append(node('p',JSON.stringify(mismatch),'fail'));
+    }
+
+    panel.append(node('p',
+        'AI blocked by security: '+(audit.ai_blocked_by_security??'N/A'),
+        'muted'));
+}
+
+function resetReview(){
+    reviewVersion++;
+    selectedRun=null;
+    $('approveReview').disabled=true;
+    $('rejectReview').disabled=true;
+    $('reviewInfo').textContent='Select a verification run from history.';
+    $('reviewMessage').textContent='';
+}
+
+async function loadHistory(){
+    const version=++historyVersion;
+    const panel=$('historyPanel');
+    panel.textContent='Loading history...';
+
+    try{
+        const data=await request('/api/history?limit=30');
+        if(version!==historyVersion)return;
+        panel.replaceChildren();
+
+        if(!data.runs.length){
+            panel.textContent='No verification history.';
+        }
+
+        for(const run of data.runs){
+            const row=node('div',undefined,'historyrow');
+            const info=node('div');
+
+            info.append(
+                node('strong',run.case_id),
+                node('p',run.decision+' | '+money(run.claim_amount),
+                    color(run.decision)),
+                node('small',new Date(run.created_at).toLocaleString())
+            );
+
+            const button=node('button','Open report');
+            button.onclick=()=>openRun(run.run_id);
+
+            row.append(info,button);
+            panel.append(row);
+        }
+    }catch(e){
+        if(version===historyVersion)panel.textContent=e.message;
+    }
+}
+
+async function openRun(id){
+    resetReview();
+    const version=reviewVersion;
+    $('reviewInfo').textContent='Loading selected report...';
+
+    try{
+        const record=await request('/api/history/'+encodeURIComponent(id));
+        const review=await request('/api/history/'+encodeURIComponent(id)+'/review');
+
+        if(version!==reviewVersion)return;
+
+        if(!record.integrity_verified||!record.report){
+            throw Error('Report integrity check failed');
+        }
+
+        clear();
+        render(record.report);
+        report=record.report;
+        $('export').disabled=false;
+
+        selectedRun=id;
+
+        $('message').textContent='Historical report: '+record.case_id;
+        $('reviewInfo').textContent=
+            'Run: '+id+' | '+record.decision;
+
+        if(review.review){
+            $('reviewMessage').textContent=
+                review.review.decision+' by '+review.review.reviewer+
+                ' | '+review.review.reason;
+        }else{
+            $('approveReview').disabled=
+                record.decision!=='READY_FOR_HUMAN_REVIEW';
+            $('rejectReview').disabled=false;
+        }
+
+    }catch(e){
+        if(version===reviewVersion){
+            resetReview();
+            $('reviewMessage').textContent=e.message;
+        }
+    }
+}
+
+async function submitHumanReview(decision){
+    if(!selectedRun)return;
+
+    const id=selectedRun;
+    const version=reviewVersion;
+    const reviewer=$('reviewerName').value.trim();
+    const reason=$('reviewReason').value.trim();
+
+    if(!reviewer||!reason){
+        $('reviewMessage').textContent='Reviewer and reason are required.';
+        return;
+    }
+
+    $('approveReview').disabled=true;
+    $('rejectReview').disabled=true;
+
+    try{
+        const result=await request(
+            '/api/history/'+encodeURIComponent(id)+'/review',
+            {
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({reviewer,decision,reason})
+            }
+        );
+
+        if(version!==reviewVersion)return;
+
+        $('reviewMessage').textContent=
+            result.decision+' recorded. No payment executed.';
+
+        await loadHistory();
+
+    }catch(e){
+        if(version!==reviewVersion)return;
+        await openRun(id);
+        $('reviewMessage').textContent=e.message;
+    }
+}
+
+const originalRender=render;
+
+render=function(r){
+    originalRender(r);
+    renderSecurity(r);
+};
+
+const originalClear=clear;
+
+clear=function(){
+    originalClear();
+    resetReview();
+    $('securityPanel').textContent='Waiting for verification.';
+};
+
+const originalRun=$('run').onclick;
+
+$('run').onclick=async()=>{
+    await originalRun();
+    await loadHistory();
+};
+
+$('refreshHistory').onclick=loadHistory;
+$('approveReview').onclick=()=>submitHumanReview('APPROVED');
+$('rejectReview').onclick=()=>submitHumanReview('REJECTED');
+
+$('ai').checked=false;
+
+loadHistory();
+</script>

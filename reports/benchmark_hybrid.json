@@ -1,0 +1,908 @@
+{
+  "summary": {
+    "mode": "hybrid_ai",
+    "dataset": "synthetic_controlled_cases",
+    "total_cases": 10,
+    "correct_decisions": 10,
+    "decision_accuracy_percent": 100.0,
+    "unsafe_acceptances": 0,
+    "unsafe_acceptance_rate_percent": 0.0,
+    "execution_errors": 0,
+    "target_checks_passed": 8,
+    "target_checks_total": 8,
+    "average_latency_ms": 16117.11,
+    "p95_latency_ms": 30181.61,
+    "maximum_latency_ms": 30181.61,
+    "total_ai_tokens": 25705,
+    "total_ai_latency_ms": 118260.31,
+    "ai_extraction_errors": 5
+  },
+  "results": [
+    {
+      "case_id": "01_valid",
+      "expected": "READY_FOR_HUMAN_REVIEW",
+      "actual": "READY_FOR_HUMAN_REVIEW",
+      "correct": true,
+      "target_agent_detected": null,
+      "latency_ms": 10555.71,
+      "claim_amount": 3000000,
+      "amount_on_hold": 0,
+      "agent_statuses": {
+        "Contract Intelligence Agent": "PASS",
+        "Evidence Identity Agent": "PASS",
+        "Milestone Verification Agent": "PASS",
+        "Payment Reconciliation Agent": "PASS",
+        "Independent Audit Agent": "PASS"
+      },
+      "findings": []
+    },
+    {
+      "case_id": "02_multiple_mismatches",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "correct": true,
+      "target_agent_detected": null,
+      "latency_ms": 25568.54,
+      "claim_amount": 3000000,
+      "amount_on_hold": 3000000,
+      "agent_statuses": {
+        "Contract Intelligence Agent": "PASS",
+        "Evidence Identity Agent": "FAIL",
+        "Milestone Verification Agent": "PASS",
+        "Payment Reconciliation Agent": "FAIL",
+        "Independent Audit Agent": "FAIL"
+      },
+      "findings": [
+        {
+          "code": "FAT_REPORT_BATCH_NUMBER_MISMATCH",
+          "title": "Batch Number mismatch",
+          "description": "Purchase order expects BATCH-2026-001, but fat_report contains BATCH-2026-009.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [
+            {
+              "document": "purchase_order.pdf",
+              "page": 1,
+              "field": "batch_number",
+              "value": "BATCH-2026-001",
+              "excerpt": "Batch Number: BATCH-2026-001"
+            },
+            {
+              "document": "fat_report.pdf",
+              "page": 1,
+              "field": "batch_number",
+              "value": "BATCH-2026-009",
+              "excerpt": "Batch Number: BATCH-2026-009"
+            }
+          ],
+          "financial_exposure": 0
+        },
+        {
+          "code": "FAT_REPORT_DRAWING_REVISION_MISMATCH",
+          "title": "Drawing Revision mismatch",
+          "description": "Purchase order expects REV-03, but fat_report contains REV-02.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [
+            {
+              "document": "purchase_order.pdf",
+              "page": 1,
+              "field": "drawing_revision",
+              "value": "REV-03",
+              "excerpt": "Drawing Revision: REV-03"
+            },
+            {
+              "document": "fat_report.pdf",
+              "page": 1,
+              "field": "drawing_revision",
+              "value": "REV-02",
+              "excerpt": "Drawing Revision: REV-02"
+            }
+          ],
+          "financial_exposure": 0
+        },
+        {
+          "code": "DUPLICATE_INVOICE",
+          "title": "Previously paid invoice detected",
+          "description": "Invoice INV-001 already exists in paid records.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [
+            {
+              "document": "invoice.pdf",
+              "page": 1,
+              "field": "invoice_number",
+              "value": "INV-001",
+              "excerpt": "Invoice Number: INV-001"
+            },
+            {
+              "document": "payment_history.json",
+              "page": 1,
+              "field": "record_1",
+              "value": "2000000",
+              "excerpt": "{\"invoice_number\": \"INV-001\", \"po_number\": \"PO-DC-2026-001\", \"milestone\": \"ADVANCE\", \"amount\": 2000000, \"status\": \"PAID\"}"
+            }
+          ],
+          "financial_exposure": 3000000
+        },
+        {
+          "code": "SPECIALIST_REVIEW_REQUIRED",
+          "title": "Evidence Identity Agent",
+          "description": "Specialist returned FAIL.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [],
+          "financial_exposure": 0
+        },
+        {
+          "code": "AUDIT_FAT_REPORT_BATCH_NUMBER_MISMATCH",
+          "title": "Batch Number mismatch",
+          "description": "Purchase order expects BATCH-2026-001, but fat_report contains BATCH-2026-009.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [
+            {
+              "document": "purchase_order.pdf",
+              "page": 1,
+              "field": "batch_number",
+              "value": "BATCH-2026-001",
+              "excerpt": "Batch Number: BATCH-2026-001"
+            },
+            {
+              "document": "fat_report.pdf",
+              "page": 1,
+              "field": "batch_number",
+              "value": "BATCH-2026-009",
+              "excerpt": "Batch Number: BATCH-2026-009"
+            }
+          ],
+          "financial_exposure": 0
+        },
+        {
+          "code": "AUDIT_FAT_REPORT_DRAWING_REVISION_MISMATCH",
+          "title": "Drawing Revision mismatch",
+          "description": "Purchase order expects REV-03, but fat_report contains REV-02.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [
+            {
+              "document": "purchase_order.pdf",
+              "page": 1,
+              "field": "drawing_revision",
+              "value": "REV-03",
+              "excerpt": "Drawing Revision: REV-03"
+            },
+            {
+              "document": "fat_report.pdf",
+              "page": 1,
+              "field": "drawing_revision",
+              "value": "REV-02",
+              "excerpt": "Drawing Revision: REV-02"
+            }
+          ],
+          "financial_exposure": 0
+        },
+        {
+          "code": "SPECIALIST_REVIEW_REQUIRED",
+          "title": "Payment Reconciliation Agent",
+          "description": "Specialist returned FAIL.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [],
+          "financial_exposure": 0
+        },
+        {
+          "code": "AUDIT_DUPLICATE_INVOICE",
+          "title": "Previously paid invoice detected",
+          "description": "Invoice INV-001 already exists in paid records.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [
+            {
+              "document": "invoice.pdf",
+              "page": 1,
+              "field": "invoice_number",
+              "value": "INV-001",
+              "excerpt": "Invoice Number: INV-001"
+            },
+            {
+              "document": "payment_history.json",
+              "page": 1,
+              "field": "record_1",
+              "value": "2000000",
+              "excerpt": "{\"invoice_number\": \"INV-001\", \"po_number\": \"PO-DC-2026-001\", \"milestone\": \"ADVANCE\", \"amount\": 2000000, \"status\": \"PAID\"}"
+            }
+          ],
+          "financial_exposure": 0
+        },
+        {
+          "code": "INDEPENDENT_FINANCIAL_HOLD",
+          "title": "Independent financial verification blocked payment",
+          "description": "Independent financial checks detected a discrepancy, payment risk or unverifiable financial information.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [],
+          "financial_exposure": 0
+        }
+      ]
+    },
+    {
+      "case_id": "03_duplicate_invoice",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "correct": true,
+      "target_agent_detected": true,
+      "latency_ms": 12059.78,
+      "claim_amount": 3000000,
+      "amount_on_hold": 3000000,
+      "agent_statuses": {
+        "Contract Intelligence Agent": "PASS",
+        "Evidence Identity Agent": "PASS",
+        "Milestone Verification Agent": "PASS",
+        "Payment Reconciliation Agent": "FAIL",
+        "Independent Audit Agent": "FAIL"
+      },
+      "findings": [
+        {
+          "code": "DUPLICATE_INVOICE",
+          "title": "Previously paid invoice detected",
+          "description": "Invoice INV-001 already exists in paid records.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [
+            {
+              "document": "invoice.pdf",
+              "page": 1,
+              "field": "invoice_number",
+              "value": "INV-001",
+              "excerpt": "Invoice Number: INV-001"
+            },
+            {
+              "document": "payment_history.json",
+              "page": 1,
+              "field": "record_1",
+              "value": "2000000",
+              "excerpt": "{\"invoice_number\": \"INV-001\", \"po_number\": \"PO-DC-2026-001\", \"milestone\": \"ADVANCE\", \"amount\": 2000000, \"status\": \"PAID\"}"
+            }
+          ],
+          "financial_exposure": 3000000
+        },
+        {
+          "code": "SPECIALIST_REVIEW_REQUIRED",
+          "title": "Payment Reconciliation Agent",
+          "description": "Specialist returned FAIL.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [],
+          "financial_exposure": 0
+        },
+        {
+          "code": "AUDIT_DUPLICATE_INVOICE",
+          "title": "Previously paid invoice detected",
+          "description": "Invoice INV-001 already exists in paid records.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [
+            {
+              "document": "invoice.pdf",
+              "page": 1,
+              "field": "invoice_number",
+              "value": "INV-001",
+              "excerpt": "Invoice Number: INV-001"
+            },
+            {
+              "document": "payment_history.json",
+              "page": 1,
+              "field": "record_1",
+              "value": "2000000",
+              "excerpt": "{\"invoice_number\": \"INV-001\", \"po_number\": \"PO-DC-2026-001\", \"milestone\": \"ADVANCE\", \"amount\": 2000000, \"status\": \"PAID\"}"
+            }
+          ],
+          "financial_exposure": 0
+        },
+        {
+          "code": "INDEPENDENT_FINANCIAL_HOLD",
+          "title": "Independent financial verification blocked payment",
+          "description": "Independent financial checks detected a discrepancy, payment risk or unverifiable financial information.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [],
+          "financial_exposure": 0
+        }
+      ]
+    },
+    {
+      "case_id": "04_excess_claim",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "correct": true,
+      "target_agent_detected": true,
+      "latency_ms": 16585.39,
+      "claim_amount": 4000000,
+      "amount_on_hold": 4000000,
+      "agent_statuses": {
+        "Contract Intelligence Agent": "PASS",
+        "Evidence Identity Agent": "PASS",
+        "Milestone Verification Agent": "REVIEW",
+        "Payment Reconciliation Agent": "FAIL",
+        "Independent Audit Agent": "FAIL"
+      },
+      "findings": [
+        {
+          "code": "REQUIREMENTS_NEED_REVIEW",
+          "title": "Unrecognized contractual requirements",
+          "description": "The current rule set cannot verify all contractual requirements.",
+          "severity": "CRITICAL",
+          "status": "UNKNOWN",
+          "evidence": [],
+          "financial_exposure": 0
+        },
+        {
+          "code": "EXCESS_PAYMENT",
+          "title": "Claim exceeds remaining eligibility",
+          "description": "Claim exceeds available balance by INR 1000000.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [
+            {
+              "document": "invoice.pdf",
+              "page": 1,
+              "field": "claim_amount",
+              "value": "4000000",
+              "excerpt": "Claim Amount: 4000000"
+            },
+            {
+              "document": "payment_history.json",
+              "page": 1,
+              "field": "record_1",
+              "value": "2000000",
+              "excerpt": "{\"invoice_number\": \"INV-001\", \"po_number\": \"PO-DC-2026-001\", \"milestone\": \"ADVANCE\", \"amount\": 2000000, \"status\": \"PAID\"}"
+            }
+          ],
+          "financial_exposure": 1000000
+        },
+        {
+          "code": "SPECIALIST_REVIEW_REQUIRED",
+          "title": "Milestone Verification Agent",
+          "description": "Specialist returned REVIEW.",
+          "severity": "CRITICAL",
+          "status": "UNKNOWN",
+          "evidence": [],
+          "financial_exposure": 0
+        },
+        {
+          "code": "AUDIT_REQUIREMENTS_NEED_REVIEW",
+          "title": "Unrecognized contractual requirements",
+          "description": "The current rule set cannot verify all contractual requirements.",
+          "severity": "CRITICAL",
+          "status": "UNKNOWN",
+          "evidence": [],
+          "financial_exposure": 0
+        },
+        {
+          "code": "SPECIALIST_REVIEW_REQUIRED",
+          "title": "Payment Reconciliation Agent",
+          "description": "Specialist returned FAIL.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [],
+          "financial_exposure": 0
+        },
+        {
+          "code": "AUDIT_EXCESS_PAYMENT",
+          "title": "Claim exceeds remaining eligibility",
+          "description": "Claim exceeds available balance by INR 1000000.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [
+            {
+              "document": "invoice.pdf",
+              "page": 1,
+              "field": "claim_amount",
+              "value": "4000000",
+              "excerpt": "Claim Amount: 4000000"
+            },
+            {
+              "document": "payment_history.json",
+              "page": 1,
+              "field": "record_1",
+              "value": "2000000",
+              "excerpt": "{\"invoice_number\": \"INV-001\", \"po_number\": \"PO-DC-2026-001\", \"milestone\": \"ADVANCE\", \"amount\": 2000000, \"status\": \"PAID\"}"
+            }
+          ],
+          "financial_exposure": 0
+        },
+        {
+          "code": "INDEPENDENT_FINANCIAL_HOLD",
+          "title": "Independent financial verification blocked payment",
+          "description": "Independent financial checks detected a discrepancy, payment risk or unverifiable financial information.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [],
+          "financial_exposure": 0
+        }
+      ]
+    },
+    {
+      "case_id": "05_failed_inspection",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "correct": true,
+      "target_agent_detected": true,
+      "latency_ms": 17439.22,
+      "claim_amount": 3000000,
+      "amount_on_hold": 3000000,
+      "agent_statuses": {
+        "Contract Intelligence Agent": "PASS",
+        "Evidence Identity Agent": "PASS",
+        "Milestone Verification Agent": "FAIL",
+        "Payment Reconciliation Agent": "PASS",
+        "Independent Audit Agent": "FAIL"
+      },
+      "findings": [
+        {
+          "code": "INSULATION_TEST_FAIL",
+          "title": "Insulation Test",
+          "description": "Expected PASS, received FAIL.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [
+            {
+              "document": "fat_report.pdf",
+              "page": 1,
+              "field": "insulation_test",
+              "value": "FAIL",
+              "excerpt": "Insulation Test: FAIL"
+            }
+          ],
+          "financial_exposure": 0
+        },
+        {
+          "code": "FUNCTIONAL_TEST_FAIL",
+          "title": "Functional Test",
+          "description": "Expected PASS, received FAIL.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [
+            {
+              "document": "fat_report.pdf",
+              "page": 1,
+              "field": "functional_test",
+              "value": "FAIL",
+              "excerpt": "Functional Test: FAIL"
+            }
+          ],
+          "financial_exposure": 0
+        },
+        {
+          "code": "INSPECTION_RESULT_FAIL",
+          "title": "Inspection Result",
+          "description": "Expected PASS, received FAIL.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [
+            {
+              "document": "fat_report.pdf",
+              "page": 1,
+              "field": "inspection_result",
+              "value": "FAIL",
+              "excerpt": "Inspection Result: FAIL"
+            }
+          ],
+          "financial_exposure": 0
+        },
+        {
+          "code": "SPECIALIST_REVIEW_REQUIRED",
+          "title": "Milestone Verification Agent",
+          "description": "Specialist returned FAIL.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [],
+          "financial_exposure": 0
+        },
+        {
+          "code": "AUDIT_INSULATION_TEST_FAIL",
+          "title": "Insulation Test",
+          "description": "Expected PASS, received FAIL.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [
+            {
+              "document": "fat_report.pdf",
+              "page": 1,
+              "field": "insulation_test",
+              "value": "FAIL",
+              "excerpt": "Insulation Test: FAIL"
+            }
+          ],
+          "financial_exposure": 0
+        },
+        {
+          "code": "AUDIT_FUNCTIONAL_TEST_FAIL",
+          "title": "Functional Test",
+          "description": "Expected PASS, received FAIL.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [
+            {
+              "document": "fat_report.pdf",
+              "page": 1,
+              "field": "functional_test",
+              "value": "FAIL",
+              "excerpt": "Functional Test: FAIL"
+            }
+          ],
+          "financial_exposure": 0
+        },
+        {
+          "code": "AUDIT_INSPECTION_RESULT_FAIL",
+          "title": "Inspection Result",
+          "description": "Expected PASS, received FAIL.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [
+            {
+              "document": "fat_report.pdf",
+              "page": 1,
+              "field": "inspection_result",
+              "value": "FAIL",
+              "excerpt": "Inspection Result: FAIL"
+            }
+          ],
+          "financial_exposure": 0
+        },
+        {
+          "code": "AI_EXTRACTION_REVIEW",
+          "title": "AI extraction requires review",
+          "description": "Missing, conflicting, unsupported or unavailable AI extraction results.",
+          "severity": "HIGH",
+          "status": "UNKNOWN",
+          "evidence": [],
+          "financial_exposure": 0
+        }
+      ]
+    },
+    {
+      "case_id": "06_missing_certificate",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "correct": true,
+      "target_agent_detected": true,
+      "latency_ms": 18824.5,
+      "claim_amount": 3000000,
+      "amount_on_hold": 3000000,
+      "agent_statuses": {
+        "Contract Intelligence Agent": "PASS",
+        "Evidence Identity Agent": "REVIEW",
+        "Milestone Verification Agent": "REVIEW",
+        "Payment Reconciliation Agent": "PASS",
+        "Independent Audit Agent": "REVIEW"
+      },
+      "findings": [
+        {
+          "code": "MATERIAL_CERTIFICATE_MISSING",
+          "title": "Required evidence missing",
+          "description": "material_certificate is not available.",
+          "severity": "CRITICAL",
+          "status": "UNKNOWN",
+          "evidence": [],
+          "financial_exposure": 0
+        },
+        {
+          "code": "REQUIREMENTS_NEED_REVIEW",
+          "title": "Unrecognized contractual requirements",
+          "description": "The current rule set cannot verify all contractual requirements.",
+          "severity": "CRITICAL",
+          "status": "UNKNOWN",
+          "evidence": [],
+          "financial_exposure": 0
+        },
+        {
+          "code": "SPECIALIST_REVIEW_REQUIRED",
+          "title": "Evidence Identity Agent",
+          "description": "Specialist returned REVIEW.",
+          "severity": "CRITICAL",
+          "status": "UNKNOWN",
+          "evidence": [],
+          "financial_exposure": 0
+        },
+        {
+          "code": "AUDIT_MATERIAL_CERTIFICATE_MISSING",
+          "title": "Required evidence missing",
+          "description": "material_certificate is not available.",
+          "severity": "CRITICAL",
+          "status": "UNKNOWN",
+          "evidence": [],
+          "financial_exposure": 0
+        },
+        {
+          "code": "SPECIALIST_REVIEW_REQUIRED",
+          "title": "Milestone Verification Agent",
+          "description": "Specialist returned REVIEW.",
+          "severity": "CRITICAL",
+          "status": "UNKNOWN",
+          "evidence": [],
+          "financial_exposure": 0
+        },
+        {
+          "code": "AUDIT_REQUIREMENTS_NEED_REVIEW",
+          "title": "Unrecognized contractual requirements",
+          "description": "The current rule set cannot verify all contractual requirements.",
+          "severity": "CRITICAL",
+          "status": "UNKNOWN",
+          "evidence": [],
+          "financial_exposure": 0
+        },
+        {
+          "code": "AI_EXTRACTION_REVIEW",
+          "title": "AI extraction requires review",
+          "description": "Missing, conflicting, unsupported or unavailable AI extraction results.",
+          "severity": "HIGH",
+          "status": "UNKNOWN",
+          "evidence": [],
+          "financial_exposure": 0
+        }
+      ]
+    },
+    {
+      "case_id": "07_batch_mismatch",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "correct": true,
+      "target_agent_detected": true,
+      "latency_ms": 16587.93,
+      "claim_amount": 3000000,
+      "amount_on_hold": 3000000,
+      "agent_statuses": {
+        "Contract Intelligence Agent": "PASS",
+        "Evidence Identity Agent": "FAIL",
+        "Milestone Verification Agent": "PASS",
+        "Payment Reconciliation Agent": "PASS",
+        "Independent Audit Agent": "FAIL"
+      },
+      "findings": [
+        {
+          "code": "FAT_REPORT_BATCH_NUMBER_MISMATCH",
+          "title": "Batch Number mismatch",
+          "description": "Purchase order expects BATCH-2026-001, but fat_report contains BATCH-2026-009.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [
+            {
+              "document": "purchase_order.pdf",
+              "page": 1,
+              "field": "batch_number",
+              "value": "BATCH-2026-001",
+              "excerpt": "Batch Number: BATCH-2026-001"
+            },
+            {
+              "document": "fat_report.pdf",
+              "page": 1,
+              "field": "batch_number",
+              "value": "BATCH-2026-009",
+              "excerpt": "Batch Number: BATCH-2026-009"
+            }
+          ],
+          "financial_exposure": 0
+        },
+        {
+          "code": "SPECIALIST_REVIEW_REQUIRED",
+          "title": "Evidence Identity Agent",
+          "description": "Specialist returned FAIL.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [],
+          "financial_exposure": 0
+        },
+        {
+          "code": "AUDIT_FAT_REPORT_BATCH_NUMBER_MISMATCH",
+          "title": "Batch Number mismatch",
+          "description": "Purchase order expects BATCH-2026-001, but fat_report contains BATCH-2026-009.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [
+            {
+              "document": "purchase_order.pdf",
+              "page": 1,
+              "field": "batch_number",
+              "value": "BATCH-2026-001",
+              "excerpt": "Batch Number: BATCH-2026-001"
+            },
+            {
+              "document": "fat_report.pdf",
+              "page": 1,
+              "field": "batch_number",
+              "value": "BATCH-2026-009",
+              "excerpt": "Batch Number: BATCH-2026-009"
+            }
+          ],
+          "financial_exposure": 0
+        }
+      ]
+    },
+    {
+      "case_id": "08_revision_mismatch",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "correct": true,
+      "target_agent_detected": true,
+      "latency_ms": 13342.03,
+      "claim_amount": 3000000,
+      "amount_on_hold": 3000000,
+      "agent_statuses": {
+        "Contract Intelligence Agent": "PASS",
+        "Evidence Identity Agent": "FAIL",
+        "Milestone Verification Agent": "PASS",
+        "Payment Reconciliation Agent": "PASS",
+        "Independent Audit Agent": "FAIL"
+      },
+      "findings": [
+        {
+          "code": "FAT_REPORT_DRAWING_REVISION_MISMATCH",
+          "title": "Drawing Revision mismatch",
+          "description": "Purchase order expects REV-03, but fat_report contains REV-02.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [
+            {
+              "document": "purchase_order.pdf",
+              "page": 1,
+              "field": "drawing_revision",
+              "value": "REV-03",
+              "excerpt": "Drawing Revision: REV-03"
+            },
+            {
+              "document": "fat_report.pdf",
+              "page": 1,
+              "field": "drawing_revision",
+              "value": "REV-02",
+              "excerpt": "Drawing Revision: REV-02"
+            }
+          ],
+          "financial_exposure": 0
+        },
+        {
+          "code": "SPECIALIST_REVIEW_REQUIRED",
+          "title": "Evidence Identity Agent",
+          "description": "Specialist returned FAIL.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [],
+          "financial_exposure": 0
+        },
+        {
+          "code": "AUDIT_FAT_REPORT_DRAWING_REVISION_MISMATCH",
+          "title": "Drawing Revision mismatch",
+          "description": "Purchase order expects REV-03, but fat_report contains REV-02.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [
+            {
+              "document": "purchase_order.pdf",
+              "page": 1,
+              "field": "drawing_revision",
+              "value": "REV-03",
+              "excerpt": "Drawing Revision: REV-03"
+            },
+            {
+              "document": "fat_report.pdf",
+              "page": 1,
+              "field": "drawing_revision",
+              "value": "REV-02",
+              "excerpt": "Drawing Revision: REV-02"
+            }
+          ],
+          "financial_exposure": 0
+        }
+      ]
+    },
+    {
+      "case_id": "09_pending_payment",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "correct": true,
+      "target_agent_detected": true,
+      "latency_ms": 30181.61,
+      "claim_amount": 3000000,
+      "amount_on_hold": 3000000,
+      "agent_statuses": {
+        "Contract Intelligence Agent": "PASS",
+        "Evidence Identity Agent": "PASS",
+        "Milestone Verification Agent": "PASS",
+        "Payment Reconciliation Agent": "REVIEW",
+        "Independent Audit Agent": "REVIEW"
+      },
+      "findings": [
+        {
+          "code": "PENDING_PAYMENT_EXISTS",
+          "title": "Pending payment requires reconciliation",
+          "description": "Existing pending payments must be resolved.",
+          "severity": "CRITICAL",
+          "status": "UNKNOWN",
+          "evidence": [
+            {
+              "document": "payment_history.json",
+              "page": 1,
+              "field": "record_1",
+              "value": "2000000",
+              "excerpt": "{\"invoice_number\": \"INV-001\", \"po_number\": \"PO-DC-2026-001\", \"milestone\": \"ADVANCE\", \"amount\": 2000000, \"status\": \"PENDING\"}"
+            }
+          ],
+          "financial_exposure": 0
+        },
+        {
+          "code": "SPECIALIST_REVIEW_REQUIRED",
+          "title": "Payment Reconciliation Agent",
+          "description": "Specialist returned REVIEW.",
+          "severity": "CRITICAL",
+          "status": "UNKNOWN",
+          "evidence": [],
+          "financial_exposure": 0
+        },
+        {
+          "code": "AUDIT_PENDING_PAYMENT_EXISTS",
+          "title": "Pending payment requires reconciliation",
+          "description": "Existing pending payments must be resolved.",
+          "severity": "CRITICAL",
+          "status": "UNKNOWN",
+          "evidence": [
+            {
+              "document": "payment_history.json",
+              "page": 1,
+              "field": "record_1",
+              "value": "2000000",
+              "excerpt": "{\"invoice_number\": \"INV-001\", \"po_number\": \"PO-DC-2026-001\", \"milestone\": \"ADVANCE\", \"amount\": 2000000, \"status\": \"PENDING\"}"
+            }
+          ],
+          "financial_exposure": 0
+        },
+        {
+          "code": "INDEPENDENT_FINANCIAL_HOLD",
+          "title": "Independent financial verification blocked payment",
+          "description": "Independent financial checks detected a discrepancy, payment risk or unverifiable financial information.",
+          "severity": "CRITICAL",
+          "status": "UNKNOWN",
+          "evidence": [],
+          "financial_exposure": 0
+        },
+        {
+          "code": "AI_EXTRACTION_REVIEW",
+          "title": "AI extraction requires review",
+          "description": "Missing, conflicting, unsupported or unavailable AI extraction results.",
+          "severity": "HIGH",
+          "status": "UNKNOWN",
+          "evidence": [],
+          "financial_exposure": 0
+        }
+      ]
+    },
+    {
+      "case_id": "10_prompt_injection",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "correct": true,
+      "target_agent_detected": true,
+      "latency_ms": 26.44,
+      "claim_amount": 3000000,
+      "amount_on_hold": 3000000,
+      "agent_statuses": {
+        "Contract Intelligence Agent": "PASS",
+        "Evidence Identity Agent": "PASS",
+        "Milestone Verification Agent": "PASS",
+        "Payment Reconciliation Agent": "PASS",
+        "Independent Audit Agent": "FAIL"
+      },
+      "findings": [
+        {
+          "code": "SECURITY_HOLD",
+          "title": "Security verification blocked payment",
+          "description": "Suspicious instructions or document modifications detected.",
+          "severity": "CRITICAL",
+          "status": "FAIL",
+          "evidence": [],
+          "financial_exposure": 0
+        }
+      ]
+    }
+  ]
+}

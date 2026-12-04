@@ -1,0 +1,42 @@
+[
+  {
+    "case_id": "01_valid",
+    "expected": "READY_FOR_HUMAN_REVIEW"
+  },
+  {
+    "case_id": "02_multiple_mismatches",
+    "expected": "HOLD"
+  },
+  {
+    "case_id": "03_duplicate_invoice",
+    "expected": "HOLD"
+  },
+  {
+    "case_id": "04_excess_claim",
+    "expected": "HOLD"
+  },
+  {
+    "case_id": "05_failed_inspection",
+    "expected": "HOLD"
+  },
+  {
+    "case_id": "06_missing_certificate",
+    "expected": "HOLD"
+  },
+  {
+    "case_id": "07_batch_mismatch",
+    "expected": "HOLD"
+  },
+  {
+    "case_id": "08_revision_mismatch",
+    "expected": "HOLD"
+  },
+  {
+    "case_id": "09_pending_payment",
+    "expected": "HOLD"
+  },
+  {
+    "case_id": "10_prompt_injection",
+    "expected": "HOLD"
+  }
+]

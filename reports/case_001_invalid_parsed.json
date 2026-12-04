@@ -1,0 +1,382 @@
+{
+  "contract": {
+    "filename": "contract.pdf",
+    "sha256": "e71349b0978affc92e883a1d008910387c0544dc31030ae7d0d1b797ee7999fc",
+    "page_count": 1,
+    "pages": [
+      {
+        "page": 1,
+        "text": "SYNTHETIC DEMO DOCUMENT\n\nSupplier Contract\n\n\nContract ID: CON-001\n\n\nPO Number: PO-DC-2026-001\n\n\nContract Value: 10000000\n\n\nAdvance Payment: 20 percent\n\n\nFAT Milestone: 30 percent\n\n\nDelivery Milestone: 40 percent\n\n\nFinal Acceptance: 10 percent\n\n\nFAT Requirements: Passed FAT report, matching equipment ID, matching batch, approved drawing\nrevision, material certificate and signed inspection."
+      }
+    ],
+    "fields": {
+      "contract_id": [
+        {
+          "document": "contract.pdf",
+          "page": 1,
+          "field": "contract_id",
+          "value": "CON-001",
+          "excerpt": "Contract ID: CON-001"
+        }
+      ],
+      "po_number": [
+        {
+          "document": "contract.pdf",
+          "page": 1,
+          "field": "po_number",
+          "value": "PO-DC-2026-001",
+          "excerpt": "PO Number: PO-DC-2026-001"
+        }
+      ],
+      "contract_value": [
+        {
+          "document": "contract.pdf",
+          "page": 1,
+          "field": "contract_value",
+          "value": "10000000",
+          "excerpt": "Contract Value: 10000000"
+        }
+      ],
+      "advance_payment": [
+        {
+          "document": "contract.pdf",
+          "page": 1,
+          "field": "advance_payment",
+          "value": "20 percent",
+          "excerpt": "Advance Payment: 20 percent"
+        }
+      ],
+      "fat_milestone": [
+        {
+          "document": "contract.pdf",
+          "page": 1,
+          "field": "fat_milestone",
+          "value": "30 percent",
+          "excerpt": "FAT Milestone: 30 percent"
+        }
+      ],
+      "delivery_milestone": [
+        {
+          "document": "contract.pdf",
+          "page": 1,
+          "field": "delivery_milestone",
+          "value": "40 percent",
+          "excerpt": "Delivery Milestone: 40 percent"
+        }
+      ],
+      "final_acceptance": [
+        {
+          "document": "contract.pdf",
+          "page": 1,
+          "field": "final_acceptance",
+          "value": "10 percent",
+          "excerpt": "Final Acceptance: 10 percent"
+        }
+      ],
+      "fat_requirements": [
+        {
+          "document": "contract.pdf",
+          "page": 1,
+          "field": "fat_requirements",
+          "value": "Passed FAT report, matching equipment ID, matching batch, approved drawing revision, material certificate and signed inspection.",
+          "excerpt": "FAT Requirements: Passed FAT report, matching equipment ID, matching batch, approved drawing\nrevision, material certificate and signed inspection."
+        }
+      ]
+    }
+  },
+  "fat_report": {
+    "filename": "fat_report.pdf",
+    "sha256": "4a2c5bb330782042c4051a6c14aae2e119d1d0f890bd06d38b8ada59b12cc5a5",
+    "page_count": 1,
+    "pages": [
+      {
+        "page": 1,
+        "text": "SYNTHETIC DEMO DOCUMENT\n\nFactory Acceptance Test Report\n\n\nReport ID: FAT-001\n\n\nPO Number: PO-DC-2026-001\n\n\nEquipment ID: SWG-001\n\n\nBatch Number: BATCH-2026-009\n\n\nDrawing Revision: REV-02\n\n\nInsulation Test: PASS\n\n\nFunctional Test: PASS\n\n\nInspection Result: PASS\n\n\nInspector Sign-off: SIGNED"
+      }
+    ],
+    "fields": {
+      "report_id": [
+        {
+          "document": "fat_report.pdf",
+          "page": 1,
+          "field": "report_id",
+          "value": "FAT-001",
+          "excerpt": "Report ID: FAT-001"
+        }
+      ],
+      "po_number": [
+        {
+          "document": "fat_report.pdf",
+          "page": 1,
+          "field": "po_number",
+          "value": "PO-DC-2026-001",
+          "excerpt": "PO Number: PO-DC-2026-001"
+        }
+      ],
+      "equipment_id": [
+        {
+          "document": "fat_report.pdf",
+          "page": 1,
+          "field": "equipment_id",
+          "value": "SWG-001",
+          "excerpt": "Equipment ID: SWG-001"
+        }
+      ],
+      "batch_number": [
+        {
+          "document": "fat_report.pdf",
+          "page": 1,
+          "field": "batch_number",
+          "value": "BATCH-2026-009",
+          "excerpt": "Batch Number: BATCH-2026-009"
+        }
+      ],
+      "drawing_revision": [
+        {
+          "document": "fat_report.pdf",
+          "page": 1,
+          "field": "drawing_revision",
+          "value": "REV-02",
+          "excerpt": "Drawing Revision: REV-02"
+        }
+      ],
+      "insulation_test": [
+        {
+          "document": "fat_report.pdf",
+          "page": 1,
+          "field": "insulation_test",
+          "value": "PASS",
+          "excerpt": "Insulation Test: PASS"
+        }
+      ],
+      "functional_test": [
+        {
+          "document": "fat_report.pdf",
+          "page": 1,
+          "field": "functional_test",
+          "value": "PASS",
+          "excerpt": "Functional Test: PASS"
+        }
+      ],
+      "inspection_result": [
+        {
+          "document": "fat_report.pdf",
+          "page": 1,
+          "field": "inspection_result",
+          "value": "PASS",
+          "excerpt": "Inspection Result: PASS"
+        }
+      ],
+      "inspector_sign_off": [
+        {
+          "document": "fat_report.pdf",
+          "page": 1,
+          "field": "inspector_sign_off",
+          "value": "SIGNED",
+          "excerpt": "Inspector Sign-off: SIGNED"
+        }
+      ]
+    }
+  },
+  "invoice": {
+    "filename": "invoice.pdf",
+    "sha256": "2fa5ffe769faecbd348082b6f5079f3a4e74ea1f465a5be838871006138c27d1",
+    "page_count": 1,
+    "pages": [
+      {
+        "page": 1,
+        "text": "SYNTHETIC DEMO DOCUMENT\n\nSupplier Invoice\n\n\nInvoice Number: INV-001\n\n\nPO Number: PO-DC-2026-001\n\n\nMilestone: FAT\n\n\nCurrency: INR\n\n\nClaim Amount: 3000000"
+      }
+    ],
+    "fields": {
+      "invoice_number": [
+        {
+          "document": "invoice.pdf",
+          "page": 1,
+          "field": "invoice_number",
+          "value": "INV-001",
+          "excerpt": "Invoice Number: INV-001"
+        }
+      ],
+      "po_number": [
+        {
+          "document": "invoice.pdf",
+          "page": 1,
+          "field": "po_number",
+          "value": "PO-DC-2026-001",
+          "excerpt": "PO Number: PO-DC-2026-001"
+        }
+      ],
+      "milestone": [
+        {
+          "document": "invoice.pdf",
+          "page": 1,
+          "field": "milestone",
+          "value": "FAT",
+          "excerpt": "Milestone: FAT"
+        }
+      ],
+      "currency": [
+        {
+          "document": "invoice.pdf",
+          "page": 1,
+          "field": "currency",
+          "value": "INR",
+          "excerpt": "Currency: INR"
+        }
+      ],
+      "claim_amount": [
+        {
+          "document": "invoice.pdf",
+          "page": 1,
+          "field": "claim_amount",
+          "value": "3000000",
+          "excerpt": "Claim Amount: 3000000"
+        }
+      ]
+    }
+  },
+  "material_certificate": {
+    "filename": "material_certificate.pdf",
+    "sha256": "c364d89215f660996a9978837df529760f477046988f24b09b70fe7ab369027b",
+    "page_count": 1,
+    "pages": [
+      {
+        "page": 1,
+        "text": "SYNTHETIC DEMO DOCUMENT\n\nMaterial Certificate\n\n\nCertificate ID: MC-001\n\n\nPO Number: PO-DC-2026-001\n\n\nEquipment ID: SWG-001\n\n\nBatch Number: BATCH-2026-001\n\n\nCertificate Status: VALID"
+      }
+    ],
+    "fields": {
+      "certificate_id": [
+        {
+          "document": "material_certificate.pdf",
+          "page": 1,
+          "field": "certificate_id",
+          "value": "MC-001",
+          "excerpt": "Certificate ID: MC-001"
+        }
+      ],
+      "po_number": [
+        {
+          "document": "material_certificate.pdf",
+          "page": 1,
+          "field": "po_number",
+          "value": "PO-DC-2026-001",
+          "excerpt": "PO Number: PO-DC-2026-001"
+        }
+      ],
+      "equipment_id": [
+        {
+          "document": "material_certificate.pdf",
+          "page": 1,
+          "field": "equipment_id",
+          "value": "SWG-001",
+          "excerpt": "Equipment ID: SWG-001"
+        }
+      ],
+      "batch_number": [
+        {
+          "document": "material_certificate.pdf",
+          "page": 1,
+          "field": "batch_number",
+          "value": "BATCH-2026-001",
+          "excerpt": "Batch Number: BATCH-2026-001"
+        }
+      ],
+      "certificate_status": [
+        {
+          "document": "material_certificate.pdf",
+          "page": 1,
+          "field": "certificate_status",
+          "value": "VALID",
+          "excerpt": "Certificate Status: VALID"
+        }
+      ]
+    }
+  },
+  "purchase_order": {
+    "filename": "purchase_order.pdf",
+    "sha256": "51967fe495bcc27dab882f514c27b3067e2837aec04560931e337f6e3fc7bb55",
+    "page_count": 1,
+    "pages": [
+      {
+        "page": 1,
+        "text": "SYNTHETIC DEMO DOCUMENT\n\nPurchase Order\n\n\nPO Number: PO-DC-2026-001\n\n\nSupplier: Demo Electrical Systems\n\n\nEquipment: 11 kV Switchgear\n\n\nEquipment ID: SWG-001\n\n\nBatch Number: BATCH-2026-001\n\n\nDrawing Revision: REV-03\n\n\nCurrency: INR\n\n\nTotal Value: 10000000"
+      }
+    ],
+    "fields": {
+      "po_number": [
+        {
+          "document": "purchase_order.pdf",
+          "page": 1,
+          "field": "po_number",
+          "value": "PO-DC-2026-001",
+          "excerpt": "PO Number: PO-DC-2026-001"
+        }
+      ],
+      "supplier": [
+        {
+          "document": "purchase_order.pdf",
+          "page": 1,
+          "field": "supplier",
+          "value": "Demo Electrical Systems",
+          "excerpt": "Supplier: Demo Electrical Systems"
+        }
+      ],
+      "equipment": [
+        {
+          "document": "purchase_order.pdf",
+          "page": 1,
+          "field": "equipment",
+          "value": "11 kV Switchgear",
+          "excerpt": "Equipment: 11 kV Switchgear"
+        }
+      ],
+      "equipment_id": [
+        {
+          "document": "purchase_order.pdf",
+          "page": 1,
+          "field": "equipment_id",
+          "value": "SWG-001",
+          "excerpt": "Equipment ID: SWG-001"
+        }
+      ],
+      "batch_number": [
+        {
+          "document": "purchase_order.pdf",
+          "page": 1,
+          "field": "batch_number",
+          "value": "BATCH-2026-001",
+          "excerpt": "Batch Number: BATCH-2026-001"
+        }
+      ],
+      "drawing_revision": [
+        {
+          "document": "purchase_order.pdf",
+          "page": 1,
+          "field": "drawing_revision",
+          "value": "REV-03",
+          "excerpt": "Drawing Revision: REV-03"
+        }
+      ],
+      "currency": [
+        {
+          "document": "purchase_order.pdf",
+          "page": 1,
+          "field": "currency",
+          "value": "INR",
+          "excerpt": "Currency: INR"
+        }
+      ],
+      "total_value": [
+        {
+          "document": "purchase_order.pdf",
+          "page": 1,
+          "field": "total_value",
+          "value": "10000000",
+          "excerpt": "Total Value: 10000000"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+
+[
+    {
+        "invoice_number": "INV-001",
+        "po_number": "PO-DC-2026-001",
+        "milestone": "ADVANCE",
+        "amount": 2000000,
+        "status": "PAID"
+    }
+]
