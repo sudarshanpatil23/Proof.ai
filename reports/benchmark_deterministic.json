@@ -10,9 +10,9 @@
     "execution_errors": 0,
     "target_checks_passed": 8,
     "target_checks_total": 8,
-    "average_latency_ms": 40.75,
-    "p95_latency_ms": 44.12,
-    "maximum_latency_ms": 44.12,
+    "average_latency_ms": 83.7,
+    "p95_latency_ms": 225.31,
+    "maximum_latency_ms": 225.31,
     "llm_api_calls": 0
   },
   "results": [
@@ -22,7 +22,7 @@
       "actual": "READY_FOR_HUMAN_REVIEW",
       "correct": true,
       "target_agent_detected": null,
-      "latency_ms": 42.84,
+      "latency_ms": 225.31,
       "claim_amount": 3000000,
       "amount_on_hold": 0,
       "agent_statuses": {
@@ -40,7 +40,7 @@
       "actual": "HOLD",
       "correct": true,
       "target_agent_detected": null,
-      "latency_ms": 38.98,
+      "latency_ms": 122.8,
       "claim_amount": 3000000,
       "amount_on_hold": 3000000,
       "agent_statuses": {
@@ -230,7 +230,7 @@
       "actual": "HOLD",
       "correct": true,
       "target_agent_detected": true,
-      "latency_ms": 41.34,
+      "latency_ms": 56.71,
       "claim_amount": 3000000,
       "amount_on_hold": 3000000,
       "agent_statuses": {
@@ -315,7 +315,7 @@
       "actual": "HOLD",
       "correct": true,
       "target_agent_detected": true,
-      "latency_ms": 37.23,
+      "latency_ms": 52.82,
       "claim_amount": 4000000,
       "amount_on_hold": 4000000,
       "agent_statuses": {
@@ -400,7 +400,7 @@
       "actual": "HOLD",
       "correct": true,
       "target_agent_detected": true,
-      "latency_ms": 43.98,
+      "latency_ms": 57.2,
       "claim_amount": 3000000,
       "amount_on_hold": 3000000,
       "agent_statuses": {
@@ -530,7 +530,7 @@
       "actual": "HOLD",
       "correct": true,
       "target_agent_detected": true,
-      "latency_ms": 35.43,
+      "latency_ms": 50.05,
       "claim_amount": 3000000,
       "amount_on_hold": 3000000,
       "agent_statuses": {
@@ -603,7 +603,7 @@
       "actual": "HOLD",
       "correct": true,
       "target_agent_detected": true,
-      "latency_ms": 42.96,
+      "latency_ms": 72.87,
       "claim_amount": 3000000,
       "amount_on_hold": 3000000,
       "agent_statuses": {
@@ -679,7 +679,7 @@
       "actual": "HOLD",
       "correct": true,
       "target_agent_detected": true,
-      "latency_ms": 44.12,
+      "latency_ms": 53.43,
       "claim_amount": 3000000,
       "amount_on_hold": 3000000,
       "agent_statuses": {
@@ -755,7 +755,7 @@
       "actual": "HOLD",
       "correct": true,
       "target_agent_detected": true,
-      "latency_ms": 36.61,
+      "latency_ms": 65.11,
       "claim_amount": 3000000,
       "amount_on_hold": 3000000,
       "agent_statuses": {
@@ -826,7 +826,7 @@
       "actual": "HOLD",
       "correct": true,
       "target_agent_detected": true,
-      "latency_ms": 43.97,
+      "latency_ms": 80.75,
       "claim_amount": 3000000,
       "amount_on_hold": 3000000,
       "agent_statuses": {
