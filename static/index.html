@@ -1,15 +1,15 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProofPay AI</title><style>
 *{box-sizing:border-box}body{margin:0;background:#0b1220;color:#e2e8f0;font:15px system-ui,sans-serif}header{padding:22px 5%;border-bottom:1px solid #334155;display:flex;justify-content:space-between;align-items:center}h1,h2,p{margin:0 0 12px}h1{font-size:26px}h2{font-size:19px}small,.muted{color:#94a3b8}main{max-width:1300px;margin:auto;padding:28px}.panel,.metric{background:#111c2e;border:1px solid #334155;border-radius:12px;padding:22px;margin-bottom:18px}.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap}button,select{font:inherit;padding:11px 15px;border:1px solid #475569;border-radius:7px;background:#1e293b;color:white}button{background:#2563eb;cursor:pointer}button:disabled{opacity:.45;cursor:default}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.value{font-size:25px;font-weight:700;margin-top:10px;overflow-wrap:anywhere}.pass{color:#4ade80}.fail{color:#f87171}.review{color:#fbbf24}.agent{background:#172337;border:1px solid #334155;border-radius:8px;padding:16px;margin:12px 0}.agenthead{display:flex;justify-content:space-between;gap:12px}.finding{background:#0b1220;border-left:3px solid currentColor;border-radius:6px;padding:14px;margin:10px 0}.description{color:#cbd5e1;line-height:1.5}.evidence{background:#1e293b;padding:12px;margin:8px 0;color:#cbd5e1;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}summary{cursor:pointer;padding:8px 0}.notice{border-left:4px solid #fbbf24;background:#292418;padding:16px;margin-bottom:20px}footer{text-align:center;color:#94a3b8;padding:24px}label{cursor:pointer}#message{margin:14px 0 0}
-</style></head><body><header><div><h1>ProofPay <span style="color:#60a5fa">AI</span></h1><small>Procurement Payment Intelligence</small></div><span id="health">Connecting…</span></header><main><h2>Supplier Payment Verification</h2><p class="muted">Data center procurement / Electrical switchgear</p><section class="panel"><div class="controls"><select id="cases" aria-label="Procurement case"></select><label><input type="checkbox" id="ai" checked> Hybrid AI verification</label><button id="run" disabled>Run verification</button><button id="export" disabled>Export report</button></div><p id="message" class="muted">Loading cases…</p></section><div class="metrics"><div class="metric"><small>Contract value</small><div class="value" id="contract">—</div></div><div class="metric"><small>Supplier claim</small><div class="value" id="claim">—</div></div><div class="metric"><small>Amount on hold</small><div class="value" id="held">—</div></div><div class="metric"><small>Payment decision</small><div class="value" id="decision">—</div></div></div><div class="notice" id="notice">Human authorization required. Automatic payments disabled.</div><section class="panel"><h2>Multi-agent verification</h2><div id="agents">No verification executed yet.</div></section><section class="panel"><h2>Execution intelligence</h2><div id="performance">Waiting for results.</div></section></main><footer>ProofPay AI · Evidence-first verification · Synthetic demonstration data</footer><script>
+</style></head><body><header><div><h1>ProofPay <span style="color:#60a5fa">AI</span></h1><small>Procurement Payment Intelligence</small></div><span id="health">Connectingâ€¦</span></header><main><h2>Supplier Payment Verification</h2><p class="muted">Data center procurement / Electrical switchgear</p><section class="panel"><div class="controls"><select id="cases" aria-label="Procurement case"></select><label><input type="checkbox" id="ai" checked> Hybrid AI verification</label><button id="run" disabled>Run verification</button><button id="export" disabled>Export report</button></div><p id="message" class="muted">Loading casesâ€¦</p></section><div class="metrics"><div class="metric"><small>Contract value</small><div class="value" id="contract">—</div></div><div class="metric"><small>Supplier claim</small><div class="value" id="claim">—</div></div><div class="metric"><small>Amount on hold</small><div class="value" id="held">—</div></div><div class="metric"><small>Payment decision</small><div class="value" id="decision">—</div></div></div><div class="notice" id="notice">Human authorization required. Automatic payments disabled.</div><section class="panel"><h2>Multi-agent verification</h2><div id="agents">No verification executed yet.</div></section><section class="panel"><h2>Execution intelligence</h2><div id="performance">Waiting for results.</div></section></main><footer>ProofPay AI Â· Evidence-first verification Â· Synthetic demonstration data</footer><script>
 const $=id=>document.getElementById(id);let report=null;
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const money=v=>v==null?'—':new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(v));
 const color=s=>s==='PASS'?'pass':['FAIL','HOLD'].includes(s)?'fail':'review';
 async function request(url,options){const r=await fetch(url,options);const d=await r.json();if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Request failed');return d}
-async function init(){try{await request('/api/health');$('health').textContent='● Backend online';$('health').className='pass';const d=await request('/api/cases');for(const c of d.cases){const o=node('option',c.case_id);o.value=c.case_id;$('cases').append(o)}$('run').disabled=!d.cases.length;$('message').textContent=d.cases.length?'Select a case to begin.':'No cases available.'}catch(e){$('health').textContent='Backend unavailable';$('health').className='fail';$('message').textContent=e.message}}
+async function init(){try{await request('/api/health');$('health').textContent='â— Backend online';$('health').className='pass';const d=await request('/api/cases');for(const c of d.cases){const o=node('option',c.case_id);o.value=c.case_id;$('cases').append(o)}$('run').disabled=!d.cases.length;$('message').textContent=d.cases.length?'Select a case to begin.':'No cases available.'}catch(e){$('health').textContent='Backend unavailable';$('health').className='fail';$('message').textContent=e.message}}
 function clear(){report=null;$('export').disabled=true;for(const id of ['contract','claim','held','decision']){$(id).textContent='—';$(id).className='value'}$('agents').replaceChildren();$('performance').replaceChildren();$('notice').textContent='No current verification. Do not authorize payment.'}
 function render(r){const c=r.agent_results.find(a=>a.agent_name==='Contract Intelligence Agent');$('contract').textContent=money(c?.data?.contract_value);$('claim').textContent=money(r.claim_amount);$('held').textContent=money(r.financial_exposure);$('decision').textContent=r.decision==='HOLD'?'HOLD':'HUMAN REVIEW';$('decision').className='value '+color(r.decision);$('notice').textContent=r.decision==='HOLD'?'Payment on hold. Resolve discrepancies before authorization.':'Checks passed. Awaiting human authorization. No payment executed.';for(const a of r.agent_results){const card=node('div',undefined,'agent'),head=node('div',undefined,'agenthead');head.append(node('strong',a.agent_name),node('strong',a.status,color(a.status)));card.append(head,node('p','Execution: '+a.execution_time_ms+' ms','muted'));const details=node('details');details.open=a.status!=='PASS';details.append(node('summary',a.findings.length+' verification findings'));for(const f of a.findings){const b=node('div',undefined,'finding '+color(f.status));b.append(node('strong',f.title),node('p',f.status+' | '+f.severity,'muted'),node('p',f.description,'description'));for(const e of f.evidence||[])b.append(node('div',e.document+' | Page '+e.page+'\nField: '+e.field+'\nSource: '+e.excerpt,'evidence'));details.append(b)}card.append(details);$('agents').append(card)}const d=r.agent_results.at(-1)?.data||{},ai=d.ai_extraction||{};for(const [k,v] of [['Mode',ai.mode],['Workflow latency (ms)',d.workflow_latency_ms],['Verified PDF citations',d.verified_pdf_citations],['Invalid PDF citations',d.invalid_pdf_citations],['External citations not rechecked',d.external_citations_not_rechecked],['AI tokens',ai.total_tokens],['AI latency (ms)',ai.total_latency_ms]])$('performance').append(node('p',k+': '+(v??'N/A')));for(const x of ai.reports||[])$('performance').append(node('p',(x.document||x.document_type||'Document')+' | Model: '+(x.model||'N/A')))}
-$('run').onclick=async()=>{clear();$('run').disabled=$('cases').disabled=$('ai').disabled=true;$('message').textContent='Running verification agents…';try{const r=await request('/api/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({case_id:$('cases').value,use_ai:$('ai').checked})});render(r);report=r;$('export').disabled=false;$('message').textContent='Verification completed: '+r.case_id}catch(e){clear();$('message').textContent=e.message;$('decision').textContent='HOLD';$('decision').className='value fail';$('notice').textContent='Verification unavailable. Payment must remain on hold.'}finally{$('run').disabled=$('cases').disabled=$('ai').disabled=false}};
+$('run').onclick=async()=>{clear();$('run').disabled=$('cases').disabled=$('ai').disabled=true;$('message').textContent='Running verification agentsâ€¦';try{const r=await request('/api/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({case_id:$('cases').value,use_ai:$('ai').checked})});render(r);report=r;$('export').disabled=false;$('message').textContent='Verification completed: '+r.case_id}catch(e){clear();$('message').textContent=e.message;$('decision').textContent='HOLD';$('decision').className='value fail';$('notice').textContent='Verification unavailable. Payment must remain on hold.'}finally{$('run').disabled=$('cases').disabled=$('ai').disabled=false}};
 $('export').onclick=()=>{if(!report)return;const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=node('a');a.href=url;a.download=report.case_id+'_verification.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};for(const id of ['cases','ai'])$(id).onchange=()=>{clear();$('message').textContent='Run verification for the selected settings.'};init();
 </script><section class="panel">
 <h2>Security & Independent Financial Audit</h2>
@@ -284,4 +284,150 @@ $('ai').checked=false;
 
 loadHistory();
 </script>
-<style>body > section.panel{max-width:1244px;width:calc(100% - 56px);margin:18px auto}.historyrow p{margin:6px 0}.auditbox h2{font-size:16px}</style></body></html>
+<style>body > section.panel{max-width:1244px;width:calc(100% - 56px);margin:18px auto}.historyrow p{margin:6px 0}.auditbox h2{font-size:16px}</style><style>
+.upload-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:16px;
+    margin:20px 0;
+}
+.upload-field {
+    background:#111c2d;
+    border:1px solid #334155;
+    border-radius:12px;
+    padding:16px;
+}
+.upload-field label {
+    display:block;
+    margin-bottom:12px;
+    font-weight:600;
+}
+.upload-field input {
+    width:100%;
+    color:#cbd5e1;
+}
+</style>
+
+<section class="panel" id="uploadPanel">
+    <h2>Verify Your Own Documents</h2>
+    <p class="muted">
+        Upload synthetic procurement documents for a new payment verification.
+        Maximum 5 MB per file.
+    </p>
+
+    <form id="uploadForm">
+        <div class="upload-grid">
+
+            <div class="upload-field">
+                <label>Purchase Order</label>
+                <input type="file" name="purchase_order" accept=".pdf" required>
+            </div>
+
+            <div class="upload-field">
+                <label>Contract Agreement</label>
+                <input type="file" name="contract" accept=".pdf" required>
+            </div>
+
+            <div class="upload-field">
+                <label>FAT Inspection Report</label>
+                <input type="file" name="fat_report" accept=".pdf" required>
+            </div>
+
+            <div class="upload-field">
+                <label>Material Certificate</label>
+                <input type="file" name="material_certificate" accept=".pdf" required>
+            </div>
+
+            <div class="upload-field">
+                <label>Supplier Invoice</label>
+                <input type="file" name="invoice" accept=".pdf" required>
+            </div>
+
+            <div class="upload-field">
+                <label>Previous Payment History</label>
+                <input type="file" name="payment_history" accept=".json" required>
+            </div>
+
+        </div>
+
+        <button type="submit" id="uploadRun">
+            Verify Uploaded Documents
+        </button>
+
+        <p id="uploadMessage" class="muted"></p>
+    </form>
+</section>
+
+<script>
+const uploadPanel=document.getElementById('uploadPanel');
+const existingRun=document.getElementById('run');
+const existingPanel=existingRun.closest('.panel');
+
+if(existingPanel){
+    existingPanel.after(uploadPanel);
+}
+
+document.getElementById('uploadForm').onsubmit=async function(event){
+    event.preventDefault();
+
+    const button=document.getElementById('uploadRun');
+    const message=document.getElementById('uploadMessage');
+    const payload=new FormData(this);
+
+    for(const value of payload.values()){
+        if(value instanceof File && value.size>5*1024*1024){
+            message.textContent='Each file must be below 5 MB.';
+            return;
+        }
+    }
+
+    payload.append('use_ai','false');
+
+    button.disabled=true;
+    existingRun.disabled=true;
+
+    clear();
+    report=null;
+    document.getElementById('export').disabled=true;
+
+    message.textContent='Verifying uploaded documents...';
+
+    try{
+        const response=await fetch('/api/verify-upload',{
+            method:'POST',
+            body:payload
+        });
+
+        const result=await response.json();
+
+        if(!response.ok){
+            throw Error(
+                typeof result.detail==='string'
+                ? result.detail
+                : 'Document verification failed.'
+            );
+        }
+
+        clear();
+        render(result);
+        report=result;
+
+        document.getElementById('export').disabled=false;
+        document.getElementById('message').textContent=
+            'Uploaded document verification completed.';
+
+        message.textContent='Verification completed: '+result.decision;
+
+    }catch(error){
+        clear();
+        report=null;
+        document.getElementById('export').disabled=true;
+        message.textContent=error.message;
+    }finally{
+        button.disabled=false;
+        existingRun.disabled=false;
+    }
+};
+</script>
+</body></html>
+

@@ -104,3 +104,75 @@ def read_review(run_id: str):
         "review": review,
         "payment_executed": False
     }
+
+# Dynamic document verification
+from fastapi import UploadFile, File, Form
+from tempfile import TemporaryDirectory
+from uuid import uuid4
+import json
+
+MAX_UPLOAD_SIZE = 5 * 1024 * 1024
+
+@app.post("/api/verify-upload", response_model=VerificationResult)
+def verify_uploaded_documents(
+    purchase_order: UploadFile = File(...),
+    contract: UploadFile = File(...),
+    fat_report: UploadFile = File(...),
+    material_certificate: UploadFile = File(...),
+    invoice: UploadFile = File(...),
+    payment_history: UploadFile = File(...),
+    use_ai: bool = Form(False)
+):
+    documents = {
+        "purchase_order.pdf": purchase_order,
+        "contract.pdf": contract,
+        "fat_report.pdf": fat_report,
+        "material_certificate.pdf": material_certificate,
+        "invoice.pdf": invoice,
+        "payment_history.json": payment_history
+    }
+
+    try:
+        with TemporaryDirectory() as temp:
+            folder = Path(temp) / ("upload_" + uuid4().hex)
+            folder.mkdir()
+
+            for filename, uploaded in documents.items():
+                content = uploaded.file.read(MAX_UPLOAD_SIZE + 1)
+
+                if not content:
+                    raise HTTPException(400, f"Empty file: {filename}")
+
+                if len(content) > MAX_UPLOAD_SIZE:
+                    raise HTTPException(413, f"File too large: {filename}")
+
+                if filename.endswith(".pdf"):
+                    if not content.startswith(b"%PDF-"):
+                        raise HTTPException(400, f"Invalid PDF: {filename}")
+
+                if filename.endswith(".json"):
+                    try:
+                        ledger = json.loads(content)
+                        if not isinstance(ledger, list):
+                            raise ValueError("Expected a list")
+                    except (ValueError, UnicodeError):
+                        raise HTTPException(400, "Invalid payment history JSON")
+
+                (folder / filename).write_bytes(content)
+
+            result = verify_case(folder, use_ai=False)
+
+            return result
+
+    except HTTPException:
+        raise
+    except Exception:
+        logger.exception("Uploaded verification failed")
+        raise HTTPException(
+            500,
+            "Verification failed. Payment must remain on hold."
+        )
+    finally:
+        for uploaded in documents.values():
+            uploaded.file.close()
+
