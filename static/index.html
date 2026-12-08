@@ -1,15 +1,15 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProofPay AI</title><style>
 *{box-sizing:border-box}body{margin:0;background:#0b1220;color:#e2e8f0;font:15px system-ui,sans-serif}header{padding:22px 5%;border-bottom:1px solid #334155;display:flex;justify-content:space-between;align-items:center}h1,h2,p{margin:0 0 12px}h1{font-size:26px}h2{font-size:19px}small,.muted{color:#94a3b8}main{max-width:1300px;margin:auto;padding:28px}.panel,.metric{background:#111c2e;border:1px solid #334155;border-radius:12px;padding:22px;margin-bottom:18px}.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap}button,select{font:inherit;padding:11px 15px;border:1px solid #475569;border-radius:7px;background:#1e293b;color:white}button{background:#2563eb;cursor:pointer}button:disabled{opacity:.45;cursor:default}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.value{font-size:25px;font-weight:700;margin-top:10px;overflow-wrap:anywhere}.pass{color:#4ade80}.fail{color:#f87171}.review{color:#fbbf24}.agent{background:#172337;border:1px solid #334155;border-radius:8px;padding:16px;margin:12px 0}.agenthead{display:flex;justify-content:space-between;gap:12px}.finding{background:#0b1220;border-left:3px solid currentColor;border-radius:6px;padding:14px;margin:10px 0}.description{color:#cbd5e1;line-height:1.5}.evidence{background:#1e293b;padding:12px;margin:8px 0;color:#cbd5e1;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}summary{cursor:pointer;padding:8px 0}.notice{border-left:4px solid #fbbf24;background:#292418;padding:16px;margin-bottom:20px}footer{text-align:center;color:#94a3b8;padding:24px}label{cursor:pointer}#message{margin:14px 0 0}
-</style></head><body><header><div><h1>ProofPay <span style="color:#60a5fa">AI</span></h1><small>Procurement Payment Intelligence</small></div><span id="health">Connectingâ€¦</span></header><main><h2>Supplier Payment Verification</h2><p class="muted">Data center procurement / Electrical switchgear</p><section class="panel"><div class="controls"><select id="cases" aria-label="Procurement case"></select><label><input type="checkbox" id="ai" checked> Hybrid AI verification</label><button id="run" disabled>Run verification</button><button id="export" disabled>Export report</button></div><p id="message" class="muted">Loading casesâ€¦</p></section><div class="metrics"><div class="metric"><small>Contract value</small><div class="value" id="contract">—</div></div><div class="metric"><small>Supplier claim</small><div class="value" id="claim">—</div></div><div class="metric"><small>Amount on hold</small><div class="value" id="held">—</div></div><div class="metric"><small>Payment decision</small><div class="value" id="decision">—</div></div></div><div class="notice" id="notice">Human authorization required. Automatic payments disabled.</div><section class="panel"><h2>Multi-agent verification</h2><div id="agents">No verification executed yet.</div></section><section class="panel"><h2>Execution intelligence</h2><div id="performance">Waiting for results.</div></section></main><footer>ProofPay AI Â· Evidence-first verification Â· Synthetic demonstration data</footer><script>
+</style></head><body><header><div><h1>ProofPay <span style="color:#60a5fa">AI</span></h1><small>Enterprise Procurement Intelligence</small></div><span id="health">Connecting...</span></header><main><h2>Payment Verification Workspace</h2><p class="muted">Data center procurement / Electrical switchgear</p><section class="panel"><div class="controls"><select id="cases" aria-label="Procurement case"></select><label><input type="checkbox" id="ai" checked> Hybrid AI verification</label><button id="run" disabled>Run verification</button><button id="export" disabled>Export report</button></div><p id="message" class="muted">Loading cases...</p></section><div class="metrics"><div class="metric"><small>Contract value</small><div class="value" id="contract">—</div></div><div class="metric"><small>Supplier claim</small><div class="value" id="claim">—</div></div><div class="metric"><small>Amount on hold</small><div class="value" id="held">—</div></div><div class="metric"><small>Payment decision</small><div class="value" id="decision">—</div></div></div><div class="notice" id="notice">Human authorization required. Automatic payments disabled.</div><section class="panel"><h2>Multi-agent verification</h2><div id="agents">No verification executed yet.</div></section><section class="panel"><h2>Execution intelligence</h2><div id="performance">Waiting for results.</div></section></main><footer>ProofPay AI Â· Evidence-first verification Â· Synthetic demonstration data</footer><script>
 const $=id=>document.getElementById(id);let report=null;
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const money=v=>v==null?'—':new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(v));
 const color=s=>s==='PASS'?'pass':['FAIL','HOLD'].includes(s)?'fail':'review';
 async function request(url,options){const r=await fetch(url,options);const d=await r.json();if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Request failed');return d}
-async function init(){try{await request('/api/health');$('health').textContent='â— Backend online';$('health').className='pass';const d=await request('/api/cases');for(const c of d.cases){const o=node('option',c.case_id);o.value=c.case_id;$('cases').append(o)}$('run').disabled=!d.cases.length;$('message').textContent=d.cases.length?'Select a case to begin.':'No cases available.'}catch(e){$('health').textContent='Backend unavailable';$('health').className='fail';$('message').textContent=e.message}}
+async function init(){try{await request('/api/health');$('health').textContent='System online';$('health').className='pass';const d=await request('/api/cases');for(const c of d.cases){const o=node('option',c.case_id);o.value=c.case_id;$('cases').append(o)}$('run').disabled=!d.cases.length;$('message').textContent=d.cases.length?'Select a demonstration scenario.':'No cases available.'}catch(e){$('health').textContent='Backend unavailable';$('health').className='fail';$('message').textContent=e.message}}
 function clear(){report=null;$('export').disabled=true;for(const id of ['contract','claim','held','decision']){$(id).textContent='—';$(id).className='value'}$('agents').replaceChildren();$('performance').replaceChildren();$('notice').textContent='No current verification. Do not authorize payment.'}
-function render(r){const c=r.agent_results.find(a=>a.agent_name==='Contract Intelligence Agent');$('contract').textContent=money(c?.data?.contract_value);$('claim').textContent=money(r.claim_amount);$('held').textContent=money(r.financial_exposure);$('decision').textContent=r.decision==='HOLD'?'HOLD':'HUMAN REVIEW';$('decision').className='value '+color(r.decision);$('notice').textContent=r.decision==='HOLD'?'Payment on hold. Resolve discrepancies before authorization.':'Checks passed. Awaiting human authorization. No payment executed.';for(const a of r.agent_results){const card=node('div',undefined,'agent'),head=node('div',undefined,'agenthead');head.append(node('strong',a.agent_name),node('strong',a.status,color(a.status)));card.append(head,node('p','Execution: '+a.execution_time_ms+' ms','muted'));const details=node('details');details.open=a.status!=='PASS';details.append(node('summary',a.findings.length+' verification findings'));for(const f of a.findings){const b=node('div',undefined,'finding '+color(f.status));b.append(node('strong',f.title),node('p',f.status+' | '+f.severity,'muted'),node('p',f.description,'description'));for(const e of f.evidence||[])b.append(node('div',e.document+' | Page '+e.page+'\nField: '+e.field+'\nSource: '+e.excerpt,'evidence'));details.append(b)}card.append(details);$('agents').append(card)}const d=r.agent_results.at(-1)?.data||{},ai=d.ai_extraction||{};for(const [k,v] of [['Mode',ai.mode],['Workflow latency (ms)',d.workflow_latency_ms],['Verified PDF citations',d.verified_pdf_citations],['Invalid PDF citations',d.invalid_pdf_citations],['External citations not rechecked',d.external_citations_not_rechecked],['AI tokens',ai.total_tokens],['AI latency (ms)',ai.total_latency_ms]])$('performance').append(node('p',k+': '+(v??'N/A')));for(const x of ai.reports||[])$('performance').append(node('p',(x.document||x.document_type||'Document')+' | Model: '+(x.model||'N/A')))}
-$('run').onclick=async()=>{clear();$('run').disabled=$('cases').disabled=$('ai').disabled=true;$('message').textContent='Running verification agentsâ€¦';try{const r=await request('/api/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({case_id:$('cases').value,use_ai:$('ai').checked})});render(r);report=r;$('export').disabled=false;$('message').textContent='Verification completed: '+r.case_id}catch(e){clear();$('message').textContent=e.message;$('decision').textContent='HOLD';$('decision').className='value fail';$('notice').textContent='Verification unavailable. Payment must remain on hold.'}finally{$('run').disabled=$('cases').disabled=$('ai').disabled=false}};
+function render(r){const c=r.agent_results.find(a=>a.agent_name==='Contract Intelligence Agent');$('contract').textContent=money(c?.data?.contract_value);$('claim').textContent=money(r.claim_amount);$('held').textContent=money(r.financial_exposure);$('decision').textContent=r.decision==='HOLD'?'HOLD':'HUMAN REVIEW';$('decision').className='value '+color(r.decision);$('notice').textContent=r.decision==='HOLD'?'Payment on hold. Resolve discrepancies before authorization.':'Checks passed. Awaiting human authorization. No payment executed.';for(const a of r.agent_results){const card=node('div',undefined,'agent'),head=node('div',undefined,'agenthead');head.append(node('strong',a.agent_name),node('strong',a.status,color(a.status)));card.append(head,node('p','Execution: '+a.execution_time_ms+' ms','muted'));const details=node('details');details.open=a.status!=='PASS';details.append(node('summary',a.findings.length+' verification findings'));for(const f of a.findings){const b=node('div',undefined,'finding '+color(f.status));b.append(node('strong',f.title),node('p',f.status+' | '+f.severity,'muted'),node('p',f.description,'description'));for(const e of f.evidence||[])b.append(node('div',e.document+' | Page '+e.page+'\nField: '+e.field+'\nSource: '+e.excerpt,'evidence'));details.append(b)}card.append(details);$('agents').append(card)}const d=r.agent_results.at(-1)?.data||{},ai=d.ai_extraction||{};for(const [k,v] of [['Mode',ai.mode === false || ai.mode === 0 ? 'Deterministic' : ai.mode === true || ai.mode === 1 ? 'Hybrid AI' : ai.mode],['Workflow latency (ms)',d.workflow_latency_ms],['Verified PDF citations',d.verified_pdf_citations],['Invalid PDF citations',d.invalid_pdf_citations],['External citations not rechecked',d.external_citations_not_rechecked],['AI tokens',ai.total_tokens],['AI latency (ms)',ai.total_latency_ms]])$('performance').append(node('p',k+': '+(v|'N/A')));for(const x of ai.reports||[])$('performance').append(node('p',(x.document||x.document_type||'Document')+' | Model: '+(x.model||'N/A')))}
+$('run').onclick=async()=>{clear();$('run').disabled=$('cases').disabled=$('ai').disabled=true;$('message').textContent='Running verification agents...';try{const r=await request('/api/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({case_id:$('cases').value,use_ai:$('ai').checked})});render(r);report=r;$('export').disabled=false;$('message').textContent='Verification completed: '+r.case_id}catch(e){clear();$('message').textContent=e.message;$('decision').textContent='HOLD';$('decision').className='value fail';$('notice').textContent='Verification unavailable. Payment must remain on hold.'}finally{$('run').disabled=$('cases').disabled=$('ai').disabled=false}};
 $('export').onclick=()=>{if(!report)return;const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=node('a');a.href=url;a.download=report.case_id+'_verification.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};for(const id of ['cases','ai'])$(id).onchange=()=>{clear();$('message').textContent='Run verification for the selected settings.'};init();
 </script><section class="panel">
 <h2>Security & Independent Financial Audit</h2>
@@ -87,15 +87,15 @@ function renderSecurity(r){
 
     auditBox(grid,'Prompt injection',
         security.status||'UNKNOWN',
-        'Alerts: '+(security.alerts?.length??'N/A'));
+        'Alerts: '+(security.alerts?.length|'N/A'));
 
     auditBox(grid,'Document integrity',
         integrity.status||'UNKNOWN',
-        'Documents checked: '+(integrity.documents_checked??'N/A'));
+        'Documents checked: '+(integrity.documents_checked|'N/A'));
 
     auditBox(grid,'Independent financial audit',
         financial.status||'UNKNOWN',
-        'Calculation match: '+(financial.calculation_match??'N/A'));
+        'Calculation match: '+(financial.calculation_match|'N/A'));
 
     panel.append(grid);
 
@@ -113,7 +113,7 @@ function renderSecurity(r){
     const calculations=financial.independent_calculations||{};
     for(const [key,value] of Object.entries(calculations)){
         panel.append(node('p',
-            key.replaceAll('_',' ')+': '+money(value)));
+            (key === 'maximum_eligible_payment' ? 'Contractual payment limit' : key.replaceAll('_',' '))+': '+money(value)));
     }
 
     for(const mismatch of financial.mismatches||[]){
@@ -121,7 +121,7 @@ function renderSecurity(r){
     }
 
     panel.append(node('p',
-        'AI blocked by security: '+(audit.ai_blocked_by_security??'N/A'),
+        'AI blocked by security: '+(audit.ai_blocked_by_security|'N/A'),
         'muted'));
 }
 
@@ -309,9 +309,9 @@ loadHistory();
 </style>
 
 <section class="panel" id="uploadPanel">
-    <h2>Verify Your Own Documents</h2>
+    <h2>New Payment Verification</h2>
     <p class="muted">
-        Upload synthetic procurement documents for a new payment verification.
+        Demo workspace: upload non-confidential, supported procurement documents.
         Maximum 5 MB per file.
     </p>
 
@@ -351,7 +351,7 @@ loadHistory();
         </div>
 
         <button type="submit" id="uploadRun">
-            Verify Uploaded Documents
+            Run Evidence Verification
         </button>
 
         <p id="uploadMessage" class="muted"></p>
@@ -417,6 +417,7 @@ document.getElementById('uploadForm').onsubmit=async function(event){
             'Uploaded document verification completed.';
 
         message.textContent='Verification completed: '+result.decision;
+        await loadHistory();
 
     }catch(error){
         clear();
@@ -428,6 +429,490 @@ document.getElementById('uploadForm').onsubmit=async function(event){
         existingRun.disabled=false;
     }
 };
+</script>
+
+<style id="final-ui-fix">
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+main {
+    width: 100% !important;
+    max-width: 1440px !important;
+    margin: 0 auto !important;
+    padding: 24px !important;
+    min-width: 0 !important;
+}
+
+.panel {
+    max-width: 100%;
+    min-width: 0;
+}
+
+body > section.panel {
+    width: calc(100% - 48px) !important;
+    max-width: 1392px !important;
+    margin: 20px auto !important;
+}
+
+.upload-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 16px;
+}
+
+.upload-field {
+    min-width: 0;
+}
+
+input[type="file"] {
+    max-width: 100%;
+}
+
+@media(max-width: 768px) {
+    main {
+        padding: 14px !important;
+    }
+
+    body > section.panel {
+        width: calc(100% - 28px) !important;
+    }
+
+    .upload-grid {
+        grid-template-columns: 1fr;
+    }
+
+    button, select {
+        max-width: 100%;
+    }
+}
+
+</style>
+
+<style id="enterprise-v4">
+body {
+    background: #0b1220;
+    overflow-x: visible;
+}
+header {
+    padding: 24px max(24px, 5%);
+    gap: 16px;
+    flex-wrap: wrap;
+}
+main {
+    width: 100% !important;
+    max-width: 1440px !important;
+    margin: 0 auto !important;
+    padding: 32px !important;
+}
+main > .panel, main > .metrics {
+    width: 100%;
+    min-width: 0;
+}
+.panel {
+    border-radius: 14px;
+    padding: 24px;
+}
+#health {
+    border: 1px solid #166534;
+    background: #052e22;
+    border-radius: 30px;
+    padding: 8px 16px;
+}
+#health.pass::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #4ade80;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+.upload-grid {
+    grid-template-columns:
+        repeat(auto-fit,minmax(min(260px,100%),1fr));
+}
+.upload-field {
+    border: 1px dashed #475569;
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+}
+.upload-field:hover {
+    border-color: #60a5fa;
+}
+input[type=file] {
+    width: 100%;
+    font-size: 13px;
+}
+input[type=file]::file-selector-button {
+    background: #1e40af;
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    padding: 9px;
+    cursor: pointer;
+}
+#uploadRun {
+    padding: 14px 24px;
+    font-weight: 600;
+}
+.demo-section {
+    margin: 18px 0;
+    padding: 16px;
+    background: #111c2e;
+    border: 1px solid #334155;
+    border-radius: 12px;
+}
+.demo-section > summary {
+    font-weight: 600;
+    color: #93c5fd;
+}
+.workspace-label {
+    color: #60a5fa;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+@media(max-width:768px) {
+    main {
+        padding: 16px !important;
+    }
+    .panel {
+        padding: 16px;
+    }
+    .upload-grid,.metrics,.auditgrid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<script id="enterprise-v4-script">
+(function(){
+    const main = document.querySelector('main');
+    const upload = document.getElementById('uploadPanel');
+    const run = document.getElementById('run');
+    const demo = run.closest('.panel');
+
+    if(!main || !upload || !demo) return;
+
+    // Make document upload the primary workflow
+    main.insertBefore(upload, demo);
+
+    // Keep sample cases in a separate demo section
+    const details = document.createElement('details');
+    details.className = 'demo-section';
+
+    const summary = document.createElement('summary');
+    summary.textContent = 'Try Demo - Sample Scenarios';
+
+    demo.before(details);
+    details.append(summary, demo);
+
+    // Move report export outside the demo section
+    const exportButton = document.getElementById('export');
+    upload.append(exportButton);
+    exportButton.style.marginTop = '12px';
+
+    // Friendly scenario labels
+    const cases = document.getElementById('cases');
+
+    function renameCases(){
+        for(const option of cases.options){
+            if(option.value === 'case_001_invalid'){
+                option.textContent = 'Risk detected - Payment hold';
+            }
+            if(option.value === 'case_002_valid'){
+                option.textContent = 'Compliant claim - Human review';
+            }
+        }
+    }
+
+    new MutationObserver(renameCases).observe(
+        cases, {childList:true}
+    );
+    renameCases();
+
+    const label = document.createElement('div');
+    label.className = 'workspace-label';
+    label.textContent = 'PROCUREMENT OPERATIONS';
+    main.prepend(label);
+
+    // Keep the remaining sections inside the workspace
+    for(const panel of document.querySelectorAll('body > section.panel')){
+        main.append(panel);
+    }
+
+    const footer = document.querySelector('footer');
+    if(footer){
+        footer.textContent =
+            'ProofPay AI | Evidence-first verification | Pilot prototype';
+        document.body.append(footer);
+    }
+})();
+</script>
+
+<style id="enterprise-v5">
+.upload-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+}
+.workspace-nav {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:20px 0;
+}
+.workspace-nav a {
+    padding:12px 18px;
+    background:#152238;
+    border:1px solid #334155;
+    border-radius:8px;
+    color:#93c5fd;
+    text-decoration:none;
+}
+.upload-progress {
+    color:#93c5fd;
+    margin:16px 0;
+    font-weight:600;
+}
+html {
+    scroll-behavior:smooth;
+}
+@media(max-width:1000px) {
+    .upload-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+@media(max-width:600px) {
+    .upload-grid {
+        grid-template-columns:1fr;
+    }
+}
+</style>
+
+<script id="enterprise-v5-script">
+(function(){
+    const upload = document.getElementById('uploadPanel');
+    const form = document.getElementById('uploadForm');
+    if(!upload || !form) return;
+
+    const inputs = [...form.querySelectorAll('input[type=file]')];
+
+    const progress = document.createElement('p');
+    progress.className = 'upload-progress';
+    form.prepend(progress);
+
+    function updateProgress(){
+        const count = inputs.filter(i => i.files.length).length;
+        progress.textContent =
+            count + '/' + inputs.length + ' Documents Selected';
+    }
+
+    inputs.forEach(i =>
+        i.addEventListener('change',updateProgress)
+    );
+    updateProgress();
+
+    const nav = document.createElement('nav');
+    nav.className = 'workspace-nav';
+
+    const sections = [
+        ['Workspace', upload],
+        ['Verification History',
+            document.getElementById('historyPanel')],
+        ['Security & Audit',
+            document.getElementById('securityPanel')],
+        ['Human Review',
+            document.getElementById('reviewInfo')]
+    ];
+
+    for(const [name,element] of sections){
+        if(!element) continue;
+        const target = element.closest('.panel') || element;
+        if(!target.id){
+            target.id = name.toLowerCase().replaceAll(' ','-');
+        }
+        const link = document.createElement('a');
+        link.href = '#' + target.id;
+        link.textContent = name;
+        nav.append(link);
+    }
+
+    upload.before(nav);
+
+    const history = document.getElementById('historyPanel');
+
+    function renameHistory(){
+        if(!history) return;
+        history.querySelectorAll('strong').forEach(el=>{
+            if(el.textContent === 'case_001_invalid'){
+                el.textContent = 'Demo - Supplier Claim Discrepancy';
+            }
+            if(el.textContent === 'case_002_valid'){
+                el.textContent = 'Demo - Compliant Supplier Claim';
+            }
+        });
+    }
+
+    if(history){
+        new MutationObserver(renameHistory).observe(
+            history,{childList:true,subtree:true}
+        );
+        renameHistory();
+    }
+})();
+</script>
+
+<style id="decision-v6">
+#decisionSummary {
+    border:1px solid #334155;
+    border-radius:14px;
+    padding:24px;
+    margin:20px 0;
+    background:#111c2e;
+}
+#decisionSummary h2 {
+    margin-top:0;
+}
+.risk-item {
+    padding:14px;
+    margin:10px 0;
+    border-left:3px solid #ef4444;
+    background:#1c2638;
+    border-radius:6px;
+}
+.action-item {
+    color:#bfdbfe;
+    padding:8px 0;
+}
+</style>
+
+<script id="decision-v6-script">
+(function(){
+
+    const panel = document.createElement('section');
+    panel.id = 'decisionSummary';
+    panel.hidden = true;
+
+    const upload = document.getElementById('uploadPanel');
+    if(!upload) return;
+    upload.after(panel);
+
+    function add(tag, text, cls){
+        const el = document.createElement(tag);
+        el.textContent = text;
+        if(cls) el.className = cls;
+        panel.append(el);
+    }
+
+    function renderDecision(r){
+        panel.replaceChildren();
+        panel.hidden = false;
+
+        add('h2','Payment Decision Summary');
+
+        add('h3',r.decision,
+            r.decision === 'HOLD' ? 'fail' : 'pass');
+
+        add('p','Amount on hold: INR ' +
+            Number(r.financial_exposure || 0)
+            .toLocaleString('en-IN'));
+
+        const risks = [];
+        const seen = new Set();
+
+        for(const agent of r.agent_results || []){
+            for(const f of agent.findings || []){
+                if(!['FAIL','UNKNOWN'].includes(f.status))
+                    continue;
+
+                const key = String(f.code || f.title)
+                    .replace(/^AUDIT_/,'') + '|' + f.description;
+
+                if(seen.has(key)) continue;
+                seen.add(key);
+                risks.push(f);
+            }
+        }
+
+        add('h3','Risk Findings (' + risks.length + ')');
+
+        if(!risks.length){
+            add('p','No failed or unknown findings reported.');
+        }
+
+        const actions = new Set();
+
+        for(const f of risks){
+            add('div',
+                f.title + ' - ' + f.description,
+                'risk-item');
+
+            const t = (
+                f.code + ' ' + f.title + ' ' + f.description
+            ).toLowerCase();
+
+            if(t.includes('batch'))
+                actions.add('Request matching batch evidence.');
+
+            if(t.includes('revision'))
+                actions.add('Verify the approved drawing revision.');
+
+            if(t.includes('duplicate'))
+                actions.add('Reconcile invoice with payment ledger.');
+
+            if(t.includes('certificate'))
+                actions.add('Review the required material certificate.');
+
+            if(t.includes('excess'))
+                actions.add('Recalculate eligible milestone payment.');
+
+            if(t.includes('inspection'))
+                actions.add('Request compliant inspection evidence.');
+
+            if(t.includes('injection'))
+                actions.add('Quarantine and inspect suspicious documents.');
+        }
+
+        add('h3','Recommended Actions');
+
+        if(r.decision === 'HOLD'){
+            actions.add('Resolve all outstanding findings before approval.');
+        }else{
+            actions.add('Forward evidence to an authorized human reviewer.');
+        }
+
+        for(const action of actions){
+            add('p',action,'action-item');
+        }
+
+        add('p','Human authorization required. No automatic payment.');
+    }
+
+    const previousRender = renderSecurity;
+
+    renderSecurity = function(r){
+        previousRender(r);
+        renderDecision(r);
+    };
+
+    const previousClear = clear;
+
+    clear = function(){
+        previousClear();
+        panel.hidden = true;
+        panel.replaceChildren();
+    };
+
+})();
 </script>
 </body></html>
 

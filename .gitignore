@@ -16,3 +16,25 @@ __pycache__/
 .vscode/
 static/index_backup.html
 static/index_before_v2.html
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Temporary files
+.pytest_cache/
+uploads/
+*.bak
+*.log
